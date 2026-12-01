@@ -35,9 +35,11 @@ func Bootstrap() {
 	inputUrl := fmt.Sprintf("%s/input", dayUrl)
 	session := readFileContent(path.Join(bootstrapdir, ".session.txt"))
 	emailAddress := readFileContent(path.Join(bootstrapdir, ".emailAddressForUserAgentHeader.txt"))
+	defaultCodingLanguage := readFileContent(path.Join(bootstrapdir, ".settings.txt")) // implied: default coding language (file extension), e.g. "py"
 	println()
 	println(fmt.Sprintf("bootstrap config/sess.  %s", session))
 	println(fmt.Sprintf("bootstrap config/email  %s", emailAddress))
+	println(fmt.Sprintf("bootstrap config/lang.  %s", defaultCodingLanguage))
 	println(fmt.Sprintf("bootstrap rootdir       %s", rootdir))
 	println(fmt.Sprintf("bootstrap bootstrapdir  %s", bootstrapdir))
 	println(fmt.Sprintf("bootstrap templatedir   %s", templatedir))
@@ -50,7 +52,6 @@ func Bootstrap() {
 	downloadFileWithSessionCookie(dayUrl, dayHtmlFile, session, emailAddress)     // download day HTML file
 	extractTestcaseExamples(dayHtmlFile, path.Join(inputdir, fmt.Sprintf("%02d_TEST.txt", day)))
 	mkdir(daydir)
-	defaultCodingLanguage := readFileContent(path.Join(bootstrapdir, ".settings.txt")) // implied: default coding language (file extension), e.g. "py"
 	excludedLanguage := lang.If(defaultCodingLanguage == "py", "go", "py")
 	templates := map[string]string{
 		// go
