@@ -20,7 +20,7 @@ class Solution:
         return self.run(program)
 
     def run(self, program: str) -> int:
-        print(f"{program=}")
+        # print(f"{program=}")
         sum_distance = 0
         i, distance = 0, 0
         if program[0] == "r":
@@ -29,7 +29,7 @@ class Solution:
         last_step = None
         for step in program:
             i, distance = self.distance(i, self.WAYPOINTS, last_step, step)
-            print(f" {i=} {last_step=} {step=} {distance=}")
+            # print(f" {i=} {last_step=} {step=} {distance=}")
             sum_distance += distance
             last_step = step
         return sum_distance
