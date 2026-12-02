@@ -1,5 +1,4 @@
 from day02_2026 import Solution
-from pyutil.fileio import file_lines
 
 
 def test_part1():
