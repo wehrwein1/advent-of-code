@@ -3,7 +3,7 @@ from typing import List
 
 def partition(lines: List[str], sep="", ignore="//") -> List[List[str]]:
     """
-    Partition a set of lines onto 2 sublists based on a separator line.
+    Partition a set of lines onto sublists based on a separator line.
     """
     active_lines = list(filter(lambda line: not line.startswith(ignore), lines))
     partitions: List[List[str]] = []

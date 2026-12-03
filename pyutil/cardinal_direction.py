@@ -54,4 +54,10 @@ PrimaryFourDirections = [
     Direction.South,
     Direction.West,
 ]
+DiagonalDirections = [
+    Direction.NorthEast,
+    Direction.SouthEast,
+    Direction.SouthWest,
+    Direction.NorthWest,
+]
 AllDirections = list(Direction)
