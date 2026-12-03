@@ -10,7 +10,6 @@ from pyutil.grids import (
 )
 from pyutil.cardinal_direction import Direction
 
-
 # fmt:off
 grid = [[1, 2, 3], 
         [4, 5, 6], 
@@ -57,6 +56,17 @@ def tests_find_neighbors():
     # fmt:off
     assert find_neighbors(grid, 1, 1) == [(0, 1), (0, 2), (1, 2), (2, 2), (2, 1), (2, 0), (1, 0), (0, 0)]
     assert find_neighbors(grid, 0, 0) == [(0, 1), (1, 1), (1, 0)]
+    # fmt:on
+
+
+def tests_find_neighbors_walk_distance():
+    # fmt:off
+    assert find_neighbors(grid, 0, 0) == [(0, 1), (1, 1), (1, 0)]
+    assert find_neighbors(grid, 0, 0, walk_distance=1) == [(0, 1), (1, 1), (1, 0)]
+    assert find_neighbors(grid, 0, 0, walk_distance=2) == [(0, 2), (2, 2), (2, 0)]
+    assert find_neighbors(grid, 1, 1, walk_distance=2) == [(3,1)]
+    assert find_neighbors(grid, 0, 2, walk_distance=2) == [(2,2),(2,0),(0,0)]
+    assert find_neighbors(grid, 1, 1, walk_distance=3) == [] # out of bounds
     # fmt:on
 
 

@@ -52,10 +52,13 @@ def find_neighbors(
     r: int,
     c: int,
     searchDirections: List[Direction] = list(Direction),
+    walk_distance: int = 1,
 ) -> List[Tuple[int, int]]:
     neighbors: List[Tuple[int, int]] = []
     for direction in searchDirections:
-        row, col = direction.walk_forward(r, c)
+        row, col = r, c
+        for _ in range(walk_distance):
+            row, col = direction.walk_forward(row, col)
         if is_valid_coord(grid, row, col):
             neighbors.append((row, col))
     return neighbors
