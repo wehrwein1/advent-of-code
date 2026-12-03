@@ -1,6 +1,7 @@
 from typing import Tuple
 from pyutil.grids import (
     __extract_value,
+    extract_values,
     find_neighbors,
     search,
     walk,
@@ -68,6 +69,10 @@ def tests_find_neighbors_walk_distance():
     assert find_neighbors(grid, 0, 2, walk_distance=2) == [(2,2),(2,0),(0,0)]
     assert find_neighbors(grid, 1, 1, walk_distance=3) == [] # out of bounds
     # fmt:on
+
+
+def test_extract_values():
+    assert list(extract_values(grid, [(0, 0), (1, 1), (2, 2)])) == [1, 5, 9]
 
 
 def test_search():

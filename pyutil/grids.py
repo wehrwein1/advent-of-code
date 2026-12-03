@@ -1,5 +1,5 @@
 from collections import deque
-from typing import Deque, List, Callable, Any, Set, Tuple
+from typing import Deque, Iterator, List, Callable, Any, Set, Tuple
 from pyutil.cardinal_direction import Direction
 
 
@@ -23,6 +23,11 @@ def is_valid_coord(grid, rowIndex: int, colIndex: int) -> bool:
 
 def __extract_value(grid, r, c):
     return grid[r][c]
+
+
+def extract_values(grid, points: Iterator[Tuple[int, int]]):
+    for r, c in points:
+        yield __extract_value(grid, r, c)
 
 
 def walk(
