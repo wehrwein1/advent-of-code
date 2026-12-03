@@ -7,6 +7,8 @@ from pyutil.cardinal_direction import Direction
 
 class Solution:
     def computeDay(self, lines: List[str], part: int):
+        if part == 2:
+            raise SystemError("not implemented")
         grid = lines
         rows, cols = row_count(grid), col_count(grid)
         square_count = 0
